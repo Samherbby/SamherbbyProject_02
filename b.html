@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Premium Minimalist E-Commerce</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        zinc: {
+                            50: '#fafafa', 100: '#f4f4f5', 200: '#e4e4e7', 300: '#d4d4d8',
+                            400: '#a1a1aa', 500: '#71717a', 600: '#52525b', 700: '#3f3f46',
+                            800: '#27272a', 900: '#18181b', 950: '#09090b',
+                        },
+                        blue: { 50: '#eff6ff', 600: '#2563EB', 700: '#1d4ed8' }
+                    },
+                    animation: { 'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards' },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(25px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #27272a; }
+        body { -webkit-font-smoothing: antialiased; }
+        #cart-drawer { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        #hero{
+            background-image: url(thom-bradley-mwa_nzFpnJw-unsplash.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
+
+    <div id="promo-banner" class="bg-gradient-to-r from-blue-700 via-indigo-600 to-blue-600 text-white text-xs md:text-sm font-medium py-2.5 px-4 flex items-center justify-between transition-all duration-300 relative z-50">
+        <div class="flex-1 text-center flex items-center justify-center gap-2">
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-white text-blue-700 animate-pulse uppercase">Offer</span>
+            <span>Discover our Seasonal Collection. Use promo <strong class="underline tracking-wider font-bold">AURA20</strong> for <strong class="text-yellow-300">20% Off</strong>!</span>
+        </div>
+        <button onclick="dismissPromo()" class="text-white/80 hover:text-white transition-colors duration-150 ml-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+    </div>
+
+    <header id="navbar" class="fixed top-10 inset-x-0 z-40 transition-all duration-300 bg-transparent py-6">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
+            <a href="javascript:void(0)" onclick="showView('view-home')" class="text-2xl font-bold tracking-tighter text-zinc-900 dark:text-white">
+                AURA<span class="text-blue-600">.</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="javascript:void(0)" onclick="showView('view-home')" class="nav-link text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors">Home</a>
+                <a href="javascript:void(0)" onclick="showView('view-shop', {category: 'new'})" class="nav-link text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors">New Arrivals</a>
+                <a href="javascript:void(0)" onclick="showView('view-shop', {category: 'Men'})" class="nav-link text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors">Men</a>
+                <a href="javascript:void(0)" onclick="showView('view-shop', {category: 'Women'})" class="nav-link text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors">Women</a>
+                <a href="javascript:void(0)" onclick="showView('view-shop', {category: 'Accessories'})" class="nav-link text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors">Accessories</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="p-2 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors rounded-lg bg-zinc-100/50 dark:bg-zinc-800/40">
+                    <svg id="theme-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                    <svg id="theme-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+
+                <button onclick="tryAccessAdmin()" class="p-2 text-zinc-600 dark:text-zinc-300 hover:text-blue-600 transition-colors rounded-lg bg-zinc-100/50 dark:bg-zinc-800/40 relative" title="Admin Dashboard">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                </button>
+
+                <div class="relative">
+                    <button id="profile-btn" onclick="showView('view-auth')" class="p-2 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors rounded-lg bg-zinc-100/50 dark:bg-zinc-800/40" title="Account Settings">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </button>
+                    <span id="user-status-indicator" class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white dark:border-zinc-950 hidden"></span>
+                </div>
+
+                <button onclick="toggleCart()" class="relative p-2 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors rounded-lg bg-zinc-100/50 dark:bg-zinc-800/40">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] font-bold h-5 w-5 rounded-full flex items-center justify-center scale-0 transition-transform duration-300 shadow-md">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <div id="admin-lockout-modal" class="fixed inset-0 z-50 bg-zinc-950/70 backdrop-blur-md flex items-center justify-center p-6 hidden">
+        <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 max-w-md w-full border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+            <div class="w-14 h-14 bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 rounded-full flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-zinc-900 dark:text-white">Admin Credentials Required</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-2 mb-6">Accessing Aura Control requires administrator credentials. To test, please log in using the pre-seeded admin profile.</p>
+            
+            <div class="bg-zinc-50 dark:bg-zinc-800/50 p-4 rounded-xl mb-6 text-xs text-zinc-600 dark:text-zinc-300 space-y-1">
+                <p><strong>Admin Email:</strong> admin@aura.com</p>
+                <p><strong>Password:</strong> admin123</p>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="closeAdminLockoutModal()" class="flex-1 py-3 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-200 rounded-xl font-semibold text-sm transition-colors">Cancel</button>
+                <button onclick="redirectAdminToLogin()" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-sm transition-colors shadow-lg">Go to Log In</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-zinc-950/50 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-zinc-900 shadow-2xl z-50 flex flex-col translate-x-full">
+        <div class="flex items-center justify-between p-6 border-b border-zinc-100 dark:border-zinc-800">
+            <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Shopping Bag</h2>
+            <button onclick="toggleCart()" class="p-2 text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 flex flex-col gap-6"></div>
+
+        <div id="cart-footer" class="p-6 bg-zinc-50 dark:bg-zinc-800/40 border-t border-zinc-100 dark:border-zinc-800 hidden">
+            <div class="flex justify-between items-center mb-4 text-lg font-bold text-zinc-900 dark:text-white">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="font-bold text-blue-600">$0.00</span>
+            </div>
+            <button onclick="goToCheckout()" class="w-full py-4 bg-zinc-900 hover:bg-zinc-800 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg transition-all transform hover:scale-[1.01]">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <div id="checkout-verifying-overlay" class="fixed inset-0 z-50 bg-zinc-950/80 backdrop-blur-md flex flex-col items-center justify-center p-6 hidden">
+        <div class="text-center max-w-md space-y-6">
+            <div class="relative w-24 h-24 mx-auto">
+                <div class="absolute inset-0 rounded-full border-4 border-zinc-800"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-blue-600 border-t-transparent animate-spin"></div>
+            </div>
+            <h3 class="text-2xl font-bold text-white" id="verifying-title">Verifying Payment Details</h3>
+            <p class="text-sm text-zinc-400" id="verifying-subtitle">Securing and confirming transaction channels with bank networks...</p>
+            
+            <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                <div id="verifying-progress" class="bg-blue-500 h-full w-0 transition-all duration-500"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow pt-32">
+
+        <section id="view-home" class="app-view" id="hero">
+            <div id="hero" class="relative w-full h-[70vh] flex items-center justify-center overflow-hidden bg-zinc-100 dark:bg-zinc-900 rounded-3xl max-w-7xl mx-auto shadow-inner px-6 mb-12">
+                <div class="absolute inset-0 bg-gradient-to-r from-zinc-950/70 via-zinc-950/40 to-transparent z-10"></div>
+                <div class="relative z-20 max-w-2xl mr-auto px-6 lg:px-12 animate-fade-in-up text-left">
+                    <span class="text-xs uppercase tracking-widest text-blue-400 font-bold mb-3 inline-block">Exclusive Season 2026</span>
+                    <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.05]">Design that<br>defines you.</h1>
+                    <p class="mt-6 text-base md:text-lg text-zinc-200 max-w-md font-light">Explore sleek, luxurious daily essentials engineered for the modernist elite.</p>
+                    <div class="mt-8 flex gap-4">
+                        <button onclick="showView('view-shop')" class="px-8 py-4 bg-white text-zinc-950 font-bold rounded-full hover:bg-blue-600 hover:text-white transition-all shadow-xl">Shop Collection</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="py-16 px-6 lg:px-8 max-w-7xl mx-auto w-full">
+                <div class="flex items-end justify-between mb-12">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">Curated Masterpieces</h2>
+                        <p class="text-zinc-500 dark:text-zinc-400 mt-2">Elevated basics, optimized for performance and luxury styling.</p>
+                    </div>
+                </div>
+                <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12"></div>
+            </section>
+        </section>
+
+        <section id="view-shop" class="app-view hidden max-w-7xl mx-auto px-6 lg:px-8 py-8">
+            <div class="border-b border-zinc-100 dark:border-zinc-800 pb-8 mb-12">
+                <h1 id="shop-title" class="text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight capitalize">Store Catalog</h1>
+                <p id="shop-subtitle" class="text-zinc-500 dark:text-zinc-400 mt-2">Filter and browse seamlessly through curated clothing lineages.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 mb-12">
+                <aside class="w-full lg:w-64 flex-shrink-0 flex flex-col gap-8">
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-zinc-950 dark:text-white mb-3">Live Search</h3>
+                        <div class="relative">
+                            <input type="text" id="shop-search" oninput="filterShopCatalog()" placeholder="Search..." class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 text-zinc-900 dark:text-white">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-zinc-950 dark:text-white mb-3">Categories</h3>
+                        <div class="flex flex-col gap-2">
+                            <button onclick="setShopCategoryFilter('all')" class="category-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium w-full">All Items</button>
+                            <button onclick="setShopCategoryFilter('new')" class="category-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium w-full">New Arrivals</button>
+                            <button onclick="setShopCategoryFilter('Men')" class="category-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium w-full">Men</button>
+                            <button onclick="setShopCategoryFilter('Women')" class="category-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium w-full">Women</button>
+                            <button onclick="setShopCategoryFilter('Accessories')" class="category-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium w-full">Accessories</button>
+                        </div>
+                    </div>
+                </aside>
+                <div class="flex-1">
+                    <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-auth" class="app-view hidden max-w-lg mx-auto px-6 py-12">
+            <div class="bg-white dark:bg-zinc-900 rounded-3xl shadow-xl border border-zinc-100 dark:border-zinc-800 p-8 md:p-10">
+                <div class="flex items-center border-b border-zinc-100 dark:border-zinc-800 mb-8 pb-4">
+                    <button onclick="toggleAuthTab('signin')" id="auth-tab-signin" class="flex-1 text-center font-bold text-lg pb-2 border-b-2 border-blue-600 text-zinc-900 dark:text-white">Sign In</button>
+                    <button onclick="toggleAuthTab('signup')" id="auth-tab-signup" class="flex-1 text-center font-medium text-lg pb-2 border-b-2 border-transparent text-zinc-400">Register</button>
+                </div>
+
+                <form id="form-signin" onsubmit="handleAuthSubmit(event, 'signin')" class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-2">Email Address</label>
+                        <input type="email" required id="signin-email" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-2">Password</label>
+                        <input type="password" required id="signin-password" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-zinc-950 dark:bg-blue-600 text-white font-semibold rounded-xl shadow-lg">Sign In</button>
+                </form>
+
+                <form id="form-signup" onsubmit="handleAuthSubmit(event, 'signup')" class="space-y-6 hidden">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-2">Full Name</label>
+                        <input type="text" required id="signup-name" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-2">Email Address</label>
+                        <input type="email" required id="signup-email" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-2">Password</label>
+                        <input type="password" required id="signup-password" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none" placeholder="Min. 6 characters">
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <input type="checkbox" required id="signup-is-admin" class="accent-blue-600">
+                        <label for="signup-is-admin" class="text-zinc-500 font-medium cursor-pointer">Register as Admin (For testing purposes)</label>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-zinc-950 dark:bg-blue-600 text-white font-semibold rounded-xl shadow-lg">Create Account</button>
+                </form>
+
+                <div id="auth-success-panel" class="hidden text-center py-6">
+                    <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-zinc-950 dark:text-white">Welcome, <span id="user-display-name">User</span>!</h2>
+                    <p class="text-zinc-500 dark:text-zinc-400 mt-2 text-sm">Account Status: <span id="user-display-role" class="font-semibold uppercase text-blue-600">Customer</span></p>
+                    <div class="mt-8 space-y-3">
+                        <button onclick="showView('view-shop')" class="w-full py-3 bg-zinc-950 dark:bg-blue-600 text-white font-semibold rounded-xl shadow-md">Browse Catalog</button>
+                        <button onclick="handleLogOut()" class="w-full py-3 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-semibold rounded-xl">Sign Out</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-checkout" class="app-view hidden max-w-7xl mx-auto px-6 lg:px-8 py-8">
+            <div id="checkout-main-interface" class="space-y-12">
+                <div class="border-b border-zinc-100 dark:border-zinc-800 pb-8">
+                    <h1 class="text-4xl font-extrabold tracking-tight">Checkout</h1>
+                    <p class="text-zinc-500 mt-2">Enter your delivery details and verify your payment configuration securely.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <form id="checkout-form" onsubmit="processSecurePayment(event)" class="lg:col-span-7 space-y-8">
+                        
+                        <div class="space-y-6">
+                            <h2 class="text-xl font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 flex items-center justify-center text-xs font-bold">1</span> Shipping Details</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">First Name</label>
+                                    <input type="text" id="chk-first" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                    <span class="text-[10px] text-red-500 hidden" id="err-chk-first">First name is required (letters only).</span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Last Name</label>
+                                    <input type="text" id="chk-last" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                    <span class="text-[10px] text-red-500 hidden" id="err-chk-last">Last name is required (letters only).</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Email Address</label>
+                                <input type="email" id="chk-email" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                <span class="text-[10px] text-red-500 hidden" id="err-chk-email">Please enter a valid email address.</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Delivery Address</label>
+                                <input type="text" id="chk-address" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" placeholder="123 Aura Lane">
+                                <span class="text-[10px] text-red-500 hidden" id="err-chk-address">Please enter a valid shipping address.</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">City</label>
+                                    <input type="text" id="chk-city" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                    <span class="text-[10px] text-red-500 hidden" id="err-chk-city">Required.</span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">State</label>
+                                    <input type="text" id="chk-state" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                    <span class="text-[10px] text-red-500 hidden" id="err-chk-state">Required.</span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">ZIP Code</label>
+                                    <input type="text" id="chk-zip" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                    <span class="text-[10px] text-red-500 hidden" id="err-chk-zip">Invalid ZIP code format.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <h2 class="text-xl font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 flex items-center justify-center text-xs font-bold">2</span> Secure Payment</h2>
+                            
+                            <div class="max-w-sm h-48 bg-gradient-to-tr from-zinc-900 to-indigo-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-2xl relative border border-zinc-800">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold tracking-wider text-sm">AURA CARD</span>
+                                    <svg class="w-8 h-8 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                                </div>
+                                <div>
+                                    <span id="card-mirror-num" class="font-mono text-base tracking-widest block mb-2">•••• •••• •••• ••••</span>
+                                    <div class="flex justify-between text-xs">
+                                        <div>
+                                            <span class="text-[8px] text-zinc-500 block uppercase">Card Holder</span>
+                                            <span id="card-mirror-name" class="font-mono font-bold">JANE DOE</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[8px] text-zinc-500 block uppercase">Expires</span>
+                                            <span id="card-mirror-expiry" class="font-mono font-bold">MM/YY</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Cardholder Name</label>
+                                    <input type="text" id="pay-name" oninput="syncCardMirror()" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                    <span class="text-[10px] text-red-500 hidden" id="err-pay-name">Please match cardholder name (letters only).</span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Card Number</label>
+                                    <input type="text" id="pay-num" oninput="syncCardMirror()" maxlength="19" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" placeholder="1234 5678 1234 5678">
+                                    <span class="text-[10px] text-red-500 hidden" id="err-pay-num">Invalid card number. (Luhn calculation check failed).</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Expiry Date (MM/YY)</label>
+                                        <input type="text" id="pay-expiry" oninput="syncCardMirror()" maxlength="5" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" placeholder="05/28">
+                                        <span class="text-[10px] text-red-500 hidden" id="err-pay-expiry">Invalid or expired. (MM/YY).</span>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">CVV</label>
+                                        <input type="password" id="pay-cvv" maxlength="4" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" placeholder="123">
+                                        <span class="text-[10px] text-red-500 hidden" id="err-pay-cvv">Must be 3 or 4 digits.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition-all">Submit Secure Order Payment</button>
+                    </form>
+
+                    <aside class="lg:col-span-5 space-y-6">
+                        <div class="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6">
+                            <h3 class="text-lg font-bold mb-6">Order Checkout Summary</h3>
+                            <div id="checkout-summary-list" class="divide-y divide-zinc-200/50 dark:divide-zinc-800/80 max-h-60 overflow-y-auto pr-2"></div>
+                            
+                            <div class="flex gap-2 my-6 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                                <input type="text" id="chk-promo" placeholder="PROMO CODE" class="flex-1 px-4 py-2 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-xs uppercase tracking-wider focus:ring-1 focus:ring-blue-600 focus:outline-none">
+                                <button type="button" onclick="validatePromo()" class="px-4 py-2 bg-zinc-900 dark:bg-zinc-850 hover:bg-zinc-950 text-white text-xs font-bold rounded-xl transition-all">Apply</button>
+                            </div>
+
+                            <div class="space-y-4 text-xs font-medium text-zinc-500">
+                                <div class="flex justify-between"><span>Subtotal</span><span id="chk-subtotal" class="text-zinc-900 dark:text-white">$0.00</span></div>
+                                <div id="chk-promo-row" class="flex justify-between text-emerald-500 hidden"><span>Discount (20%)</span><span id="chk-discount">-$0.00</span></div>
+                                <div class="flex justify-between"><span>Express Delivery</span><span id="chk-shipping" class="text-zinc-900 dark:text-white">$15.00</span></div>
+                                <div class="flex justify-between"><span>Simulated Tax (8%)</span><span id="chk-tax" class="text-zinc-900 dark:text-white">$0.00</span></div>
+                                <div class="flex justify-between text-base font-bold text-zinc-900 dark:text-white pt-4 border-t border-zinc-200 dark:border-zinc-800"><span>Final Total</span><span id="chk-total" class="text-blue-600">$0.00</span></div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <div id="checkout-success-panel" class="hidden text-center max-w-lg mx-auto py-16 px-8 bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-100 dark:border-zinc-800 shadow-2xl">
+                <div class="w-20 h-20 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h2 class="text-3xl font-extrabold text-zinc-900 dark:text-white">Order Processed!</h2>
+                <p class="text-zinc-500 dark:text-zinc-400 text-sm mt-3 leading-relaxed">Your payment transaction was securely verified. A receipt summary has been dispatched.</p>
+                
+                <div class="my-6 p-4 bg-zinc-50 dark:bg-zinc-950 rounded-xl text-left text-xs space-y-2 border border-zinc-150 dark:border-zinc-800 font-mono">
+                    <div class="flex justify-between"><span class="text-zinc-400">Order ID:</span><span class="font-bold text-zinc-800 dark:text-zinc-200" id="receipt-id">#AUR-00000</span></div>
+                    <div class="flex justify-between"><span class="text-zinc-400">Total Charged:</span><span class="font-bold text-blue-600" id="receipt-total">$0.00</span></div>
+                    <div class="flex justify-between"><span class="text-zinc-400">Recipient:</span><span class="font-bold text-zinc-800 dark:text-zinc-200" id="receipt-recipient">Customer</span></div>
+                </div>
+
+                <button onclick="showView('view-home')" class="w-full py-3 bg-zinc-950 dark:bg-blue-600 text-white rounded-xl font-bold transition-all shadow-md">Back to Showroom</button>
+            </div>
+        </section>
+
+        <section id="view-admin" class="app-view hidden max-w-7xl mx-auto px-6 lg:px-8 py-8 animate-fade-in-up">
+            <div class="border-b border-zinc-100 dark:border-zinc-800 pb-8 mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                    <h1 class="text-4xl font-extrabold flex items-center gap-3">Console Dashboard <span class="text-xs tracking-widest bg-blue-100 dark:bg-blue-950 text-blue-600 font-bold px-2 py-0.5 rounded uppercase">Admin Mode</span></h1>
+                    <p class="text-zinc-500 mt-2">Add new inventory items, control catalog arrays, and inspect user databases.</p>
+                </div>
+                <button onclick="reSeedDatabase()" class="px-4 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-200 rounded-xl text-xs font-bold transition-all">Reload Factory Seed</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-150 dark:border-zinc-800 p-6 rounded-3xl space-y-6">
+                    <h3 class="text-lg font-bold">Publish Product</h3>
+                    <form id="admin-product-form" onsubmit="handleAdminAdd(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Product Name</label>
+                            <input type="text" id="adm-name" required class="w-full px-4 py-2.5 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-1 focus:ring-blue-600 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Price ($)</label>
+                                <input type="number" step="0.01" id="adm-price" required class="w-full px-4 py-2.5 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-1 focus:ring-blue-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Category</label>
+                                <select id="adm-cat" class="w-full px-4 py-2.5 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none">
+                                    <option value="Men">Men</option>
+                                    <option value="Women">Women</option>
+                                    <option value="Accessories">Accessories</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-zinc-500 mb-2">Image URL</label>
+                            <input type="url" id="adm-img" required class="w-full px-4 py-2.5 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-1 focus:ring-blue-600 focus:outline-none">
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-zinc-950 dark:bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition-all">Publish to Shop</button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6">
+                    <h3 class="text-lg font-bold mb-6">Store Inventory</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-zinc-150 dark:border-zinc-800 text-[10px] uppercase text-zinc-400 font-bold">
+                                    <th class="pb-3">Product details</th>
+                                    <th class="pb-3">Category</th>
+                                    <th class="pb-3">Price</th>
+                                    <th class="pb-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-table-body" class="divide-y divide-zinc-100 dark:divide-zinc-800 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-zinc-150 dark:border-zinc-900 mt-24 bg-zinc-50 dark:bg-zinc-950 py-12 transition-colors">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-zinc-400">
+            <div>&copy; 2026 Aura Premium Minimalist E-Commerce. All Rights Reserved.</div>
+            <div class="flex gap-6">
+                <a href="javascript:void(0)" onclick="showView('view-home')" class="hover:text-blue-500 font-medium">Home</a>
+                <a href="javascript:void(0)" onclick="showView('view-shop')" class="hover:text-blue-500 font-medium">Catalog</a>
+                <a href="javascript:void(0)" onclick="tryAccessAdmin()" class="hover:text-blue-500 font-medium">Admin Control</a>
+                <a href="javascript:void(0)" onclick="showView('view-auth')" class="hover:text-blue-500 font-medium">Profile</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="b.js"></script>
+    <script>
+        // --- 1. LOCAL STORAGE "DATABASE" LAYER ---
+        const DEFAULT_STOCK = [
+            { id: '1', name: 'Minimalist Heavyweight Hoodie', price: 120.00, category: 'Men', image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=600', isNew: true },
+            { id: '2', name: 'Oversized Tailored Blazer', price: 250.00, category: 'Women', image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=600', isNew: true },
+            { id: '3', name: 'Everyday Essential Tee', price: 45.00, category: 'Men', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=600', isNew: false },
+            { id: '4', name: 'Structured Canvas Tote', price: 85.00, category: 'Accessories', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600', isNew: false }
+        ];
+
+        // Simulated DB state manager
+        let AuraDB = {
+            users: [],
+            products: [],
+            orders: []
+        };
+
+        function initDatabase() {
+            // Restore database arrays
+            const savedDB = localStorage.getItem('AuraDB');
+            if (savedDB) {
+                AuraDB = JSON.parse(savedDB);
+            } else {
+                // Initialize default users (Preseeded Admin & Standard Customer accounts)
+                AuraDB.users = [
+                    { email: 'admin@aura.com', name: 'Elite Admin', password: 'admin123', role: 'admin' },
+                    { email: 'customer@aura.com', name: 'Jane Customer', password: 'customer123', role: 'customer' }
+                ];
+                AuraDB.products = [...DEFAULT_STOCK];
+                AuraDB.orders = [];
+                saveDatabase();
+            }
+        }
+
+        function saveDatabase() {
+            localStorage.setItem('AuraDB', JSON.stringify(AuraDB));
+        }
+
+        // --- 2. GLOBAL ROUTER STATE & NAVIGATION ---
+        let currentUser = null;
+        let cart = [];
+        let currentShopCategory = 'all';
+        let appliedPromo = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initDatabase();
+            initTheme();
+            
+            // Restore Active user session
+            const storedSession = sessionStorage.getItem('Aura_session');
+            if (storedSession) {
+                currentUser = JSON.parse(storedSession);
+                updateAuthProfileView();
+            }
+
+            // Restore Cart
+            const storedCart = localStorage.getItem('Aura_cart');
+            if (storedCart) {
+                cart = JSON.parse(storedCart);
+                updateCartUI();
+            }
+
+            renderHomeFeatured();
+            initScrollEffects();
+        });
+
+        function showView(viewId, params = {}) {
+            document.querySelectorAll('.app-view').forEach(view => view.classList.add('hidden'));
+            
+            const target = document.getElementById(viewId);
+            if (target) target.classList.remove('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewId === 'view-shop') {
+                setShopCategoryFilter(params.category || 'all');
+            } else if (viewId === 'view-admin') {
+                renderAdminDashboard();
+            } else if (viewId === 'view-checkout') {
+                renderCheckoutPage();
+            }
+            updateNavbarHighlight(viewId, params.category);
+        }
+
+        function updateNavbarHighlight(viewId, cat = '') {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-blue-600', 'font-bold');
+                link.classList.add('text-zinc-600', 'dark:text-zinc-300');
+            });
+        }
+
+        // --- 3. SYSTEM ADMINISTRATION GATEKEEPER (CORRECTION #1) ---
+        function tryAccessAdmin() {
+            if (currentUser && currentUser.role === 'admin') {
+                showView('view-admin');
+            } else {
+                // If user is not authenticated as an Admin, block and request authentication
+                document.getElementById('admin-lockout-modal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeAdminLockoutModal() {
+            document.getElementById('admin-lockout-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function redirectAdminToLogin() {
+            closeAdminLockoutModal();
+            showView('view-auth');
+            toggleAuthTab('signin');
+            showToast("Log in with admin@aura.com / admin123", "info");
+        }
+
+        // --- 4. SECURE CHECKOUT VERIFICATION SYSTEM (CORRECTIONS #2 & #3) ---
+        function LuhnCheck(cardNumber) {
+            let sum = 0;
+            let shouldDouble = false;
+            const stripped = cardNumber.replace(/\s+/g, '');
+            for (let i = stripped.length - 1; i >= 0; i--) {
+                let digit = parseInt(stripped.charAt(i));
+                if (shouldDouble) {
+                    if ((digit *= 2) > 9) digit -= 9;
+                }
+                sum += digit;
+                shouldDouble = !shouldDouble;
+            }
+            return (sum % 10) === 0;
+        }
+
+        function validateCheckoutFields() {
+            let isValid = true;
+
+            const hideError = (id) => document.getElementById(id).classList.add('hidden');
+            const showError = (id) => { document.getElementById(id).classList.remove('hidden'); isValid = false; };
+
+            // 1. Basic Details
+            const firstName = document.getElementById('chk-first').value.trim();
+            const lastName = document.getElementById('chk-last').value.trim();
+            const email = document.getElementById('chk-email').value.trim();
+            const address = document.getElementById('chk-address').value.trim();
+            const city = document.getElementById('chk-city').value.trim();
+            const state = document.getElementById('chk-state').value.trim();
+            const zip = document.getElementById('chk-zip').value.trim();
+
+            if (/^[A-Za-z\s-]{2,30}$/.test(firstName)) hideError('err-chk-first'); else showError('err-chk-first');
+            if (/^[A-Za-z\s-]{2,30}$/.test(lastName)) hideError('err-chk-last'); else showError('err-chk-last');
+            if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) hideError('err-chk-email'); else showError('err-chk-email');
+            if (address.length >= 5) hideError('err-chk-address'); else showError('err-chk-address');
+            if (city.length >= 2) hideError('err-chk-city'); else showError('err-chk-city');
+            if (state.length >= 2) hideError('err-chk-state'); else showError('err-chk-state');
+            if (/^[a-zA-Z0-9\s-]{3,10}$/.test(zip)) hideError('err-chk-zip'); else showError('err-chk-zip');
+
+            // 2. Payment details
+            const cardholderName = document.getElementById('pay-name').value.trim();
+            const cardNumber = document.getElementById('pay-num').value.replace(/\s+/g, '');
+            const expiry = document.getElementById('pay-expiry').value.trim();
+            const cvv = document.getElementById('pay-cvv').value.trim();
+
+            if (/^[a-zA-Z\s]{4,30}$/.test(cardholderName)) hideError('err-pay-name'); else showError('err-pay-name');
+            if (/^\d{13,19}$/.test(cardNumber) && LuhnCheck(cardNumber)) hideError('err-pay-num'); else showError('err-pay-num');
+
+            // Expiry Match & Validation check (MM/YY format, check if future date)
+            const expiryMatch = expiry.match(/^(0[1-9]|1[0-2])\/([0-9]{2})$/);
+            if (expiryMatch) {
+                const month = parseInt(expiryMatch[1]);
+                const year = parseInt("20" + expiryMatch[2]);
+                const expiryDate = new Date(year, month, 0);
+                if (expiryDate >= new Date()) {
+                    hideError('err-pay-expiry');
+                } else {
+                    showError('err-pay-expiry');
+                }
+            } else {
+                showError('err-pay-expiry');
+            }
+
+            if (/^\d{3,4}$/.test(cvv)) hideError('err-pay-cvv'); else showError('err-pay-cvv');
+
+            return isValid;
+        }
+
+        function processSecurePayment(event) {
+            event.preventDefault();
+
+            // 1. Force strict validations (Correction #2)
+            if (!validateCheckoutFields()) {
+                showToast("Please check checkout fields for validation errors", "warning");
+                return;
+            }
+
+            if (cart.length === 0) {
+                showToast("Your Shopping Bag is empty", "warning");
+                return;
+            }
+
+            // 2. Mock Multi-Stage verification (Correction #3)
+            const overlay = document.getElementById('checkout-verifying-overlay');
+            const progress = document.getElementById('verifying-progress');
+            const title = document.getElementById('verifying-title');
+            const subtitle = document.getElementById('verifying-subtitle');
+
+            overlay.classList.remove('hidden');
+            progress.style.width = '10%';
+
+            setTimeout(() => {
+                progress.style.width = '45%';
+                title.innerText = "Verifying Transaction Authenticity...";
+                subtitle.innerText = "Running verification protocols on your banking gateway...";
+            }, 800);
+
+            setTimeout(() => {
+                progress.style.width = '80%';
+                title.innerText = "Validating Vault Storage...";
+                subtitle.innerText = "Confirming balance allocations and clearing order channels...";
+            }, 1800);
+
+            setTimeout(() => {
+                progress.style.width = '100%';
+                overlay.classList.add('hidden');
+                completePaymentState();
+            }, 2800);
+        }
+
+        function completePaymentState() {
+            const checkoutMain = document.getElementById('checkout-main-interface');
+            const successPanel = document.getElementById('checkout-success-panel');
+            
+            // Calculate total details
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discount = appliedPromo ? (subtotal * 0.2) : 0;
+            const shipping = subtotal > 150 ? 0 : 15;
+            const tax = (subtotal - discount) * 0.08;
+            const finalTotal = (subtotal - discount) + shipping + tax;
+
+            const orderId = `#AUR-${Math.floor(100000 + Math.random() * 900000)}`;
+            const buyerName = document.getElementById('chk-first').value + " " + document.getElementById('chk-last').value;
+
+            // Save transaction to local database (Correction #5)
+            const orderRecord = {
+                orderId,
+                buyerName,
+                amount: finalTotal.toFixed(2),
+                date: new Date().toLocaleDateString()
+            };
+            AuraDB.orders.push(orderRecord);
+            saveDatabase();
+
+            // Update success screens
+            document.getElementById('receipt-id').innerText = orderId;
+            document.getElementById('receipt-total').innerText = `$${finalTotal.toFixed(2)}`;
+            document.getElementById('receipt-recipient').innerText = buyerName;
+
+            checkoutMain.classList.add('hidden');
+            successPanel.classList.remove('hidden');
+
+            // Reset shopping states
+            cart = [];
+            localStorage.removeItem('Aura_cart');
+            updateCartUI();
+            showToast("Order transaction finalized successfully", "success");
+        }
+
+        // --- 5. AUTHENTICATION CONTROLLER SYSTEM ---
+        function handleAuthSubmit(event, flow) {
+            event.preventDefault();
+
+            if (flow === 'signin') {
+                const email = document.getElementById('signin-email').value.trim();
+                const pass = document.getElementById('signin-password').value;
+
+                // Match in Database array (Correction #5)
+                const matched = AuraDB.users.find(u => u.email === email && u.password === pass);
+                if (matched) {
+                    currentUser = { name: matched.name, email: matched.email, role: matched.role };
+                    sessionStorage.setItem('Aura_session', JSON.stringify(currentUser));
+                    showToast(`Signed in securely as ${matched.name}`, "success");
+                    updateAuthProfileView();
+                } else {
+                    showToast("Invalid authentication parameters", "warning");
+                }
+            } else {
+                const name = document.getElementById('signup-name').value.trim();
+                const email = document.getElementById('signup-email').value.trim();
+                const pass = document.getElementById('signup-password').value;
+                const isAdmin = document.getElementById('signup-is-admin').checked;
+
+                if (pass.length < 6) {
+                    showToast("Password must be at least 6 characters", "warning");
+                    return;
+                }
+
+                // Check conflict
+                if (AuraDB.users.some(u => u.email === email)) {
+                    showToast("Email identifier already registered", "warning");
+                    return;
+                }
+
+                // Push to Local Database Array (Correction #5)
+                const newUser = { email, name, password: pass, role: isAdmin ? 'admin' : 'customer' };
+                AuraDB.users.push(newUser);
+                saveDatabase();
+
+                currentUser = { name, email, role: newUser.role };
+                sessionStorage.setItem('Aura_session', JSON.stringify(currentUser));
+                showToast("Aura profile created and saved", "success");
+                updateAuthProfileView();
+            }
+        }
+
+        function updateAuthProfileView() {
+            const formIn = document.getElementById('form-signin');
+            const formUp = document.getElementById('form-signup');
+            const successPanel = document.getElementById('auth-success-panel');
+            const indicator = document.getElementById('user-status-indicator');
+
+            if (currentUser) {
+                formIn.classList.add('hidden');
+                formUp.classList.add('hidden');
+                document.getElementById('auth-tab-signin').parentElement.classList.add('hidden');
+                successPanel.classList.remove('hidden');
+
+                document.getElementById('user-display-name').innerText = currentUser.name;
+                document.getElementById('user-display-role').innerText = currentUser.role;
+
+                indicator.classList.remove('hidden');
+            } else {
+                document.getElementById('auth-tab-signin').parentElement.classList.remove('hidden');
+                successPanel.classList.add('hidden');
+                indicator.classList.add('hidden');
+                toggleAuthTab('signin');
+            }
+        }
+
+        function toggleAuthTab(tab) {
+            const inTab = document.getElementById('auth-tab-signin');
+            const upTab = document.getElementById('auth-tab-signup');
+            if (tab === 'signin') {
+                inTab.className = "flex-1 text-center font-bold text-lg pb-2 border-b-2 border-blue-600 text-zinc-900 dark:text-white";
+                upTab.className = "flex-1 text-center font-medium text-lg pb-2 border-b-2 border-transparent text-zinc-400";
+                document.getElementById('form-signin').classList.remove('hidden');
+                document.getElementById('form-signup').classList.add('hidden');
+            } else {
+                upTab.className = "flex-1 text-center font-bold text-lg pb-2 border-b-2 border-blue-600 text-zinc-900 dark:text-white";
+                inTab.className = "flex-1 text-center font-medium text-lg pb-2 border-b-2 border-transparent text-zinc-400";
+                document.getElementById('form-signup').classList.remove('hidden');
+                document.getElementById('form-signin').classList.add('hidden');
+            }
+        }
+
+        function handleLogOut() {
+            currentUser = null;
+            sessionStorage.removeItem('Aura_session');
+            updateAuthProfileView();
+            showToast("Successfully logged out", "info");
+        }
+
+        // --- 6. CATALOG MANAGEMENT & ADMIN CONSOLE ---
+        function renderAdminDashboard() {
+            const body = document.getElementById('adm-table-body');
+            if (!body) return;
+
+            body.innerHTML = AuraDB.products.map(p => `
+                <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-900/40">
+                    <td class="py-4 flex items-center gap-2">
+                        <img src="${p.image}" class="w-8 h-8 rounded-lg object-cover">
+                        <span class="font-bold text-zinc-900 dark:text-white">${p.name}</span>
+                    </td>
+                    <td class="py-4 text-xs font-semibold">${p.category}</td>
+                    <td class="py-4 text-xs font-bold text-blue-600">$${parseFloat(p.price).toFixed(2)}</td>
+                    <td class="py-4 text-right">
+                        <button onclick="handleAdminDelete('${p.id}')" class="text-red-500 hover:bg-red-100 p-1.5 rounded-lg">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function handleAdminAdd(event) {
+            event.preventDefault();
+            const name = document.getElementById('adm-name').value.trim();
+            const price = parseFloat(document.getElementById('adm-price').value);
+            const category = document.getElementById('adm-cat').value;
+            const img = document.getElementById('adm-img').value;
+
+            const newItem = { id: String(Date.now()), name, price, category, image: img, isNew: true };
+            AuraDB.products.push(newItem);
+            saveDatabase();
+            
+            renderAdminDashboard();
+            renderHomeFeatured();
+            document.getElementById('admin-product-form').reset();
+            showToast("Created database product listing", "success");
+        }
+
+        function handleAdminDelete(id) {
+            AuraDB.products = AuraDB.products.filter(p => p.id !== id);
+            saveDatabase();
+            renderAdminDashboard();
+            renderHomeFeatured();
+            showToast("Product deleted from database", "warning");
+        }
+
+        function reSeedDatabase() {
+            if (confirm("Restore factory database defaults?")) {
+                localStorage.removeItem('AuraDB');
+                initDatabase();
+                renderAdminDashboard();
+                renderHomeFeatured();
+                showToast("Database refreshed successfully", "success");
+            }
+        }
+
+        // --- 7. UTILITIES & UI SYNCING ---
+        function renderHomeFeatured() {
+            const grid = document.getElementById('home-featured-grid');
+            if (grid) {
+                grid.innerHTML = '';
+                AuraDB.products.slice(0, 4).forEach((p, idx) => {
+                    grid.appendChild(createCard(p, idx));
+                });
+            }
+        }
+
+        function renderShop() {
+            const grid = document.getElementById('shop-products-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const sVal = document.getElementById('shop-search').value.toLowerCase();
+            const filtered = AuraDB.products.filter(p => {
+                const matchesCat = (currentShopCategory === 'all') || (currentShopCategory === 'new' && p.isNew) || (p.category === currentShopCategory);
+                const matchesSearch = p.name.toLowerCase().includes(sVal);
+                return matchesCat && matchesSearch;
+            });
+
+            filtered.forEach((p, idx) => {
+                grid.appendChild(createCard(p, idx));
+            });
+        }
+
+        function setShopCategoryFilter(category) {
+            currentShopCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.innerText.includes(category === 'all' ? 'All' : category)) {
+                    btn.className = "category-btn text-left px-4 py-2 bg-blue-600 text-white font-bold rounded-xl text-sm";
+                } else {
+                    btn.className = "category-btn text-left px-4 py-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900 rounded-xl text-sm";
+                }
+            });
+            renderShop();
+        }
+
+        function filterShopCatalog() { renderShop(); }
+
+        function createCard(p, idx) {
+            const card = document.createElement('div');
+            card.className = "group cursor-pointer flex flex-col";
+            card.innerHTML = `
+                <div class="overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 relative aspect-[4/5]">
+                    <img src="${p.image}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute bottom-4 left-0 w-full px-4 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all z-25">
+                        <button onclick="addToCart('${p.id}'); event.stopPropagation();" class="w-full py-2.5 bg-white text-zinc-900 font-bold rounded-lg hover:bg-blue-600 hover:text-white text-xs transition-colors shadow">Add To Bag</button>
+                    </div>
+                </div>
+                <div class="mt-3 flex justify-between items-start gap-1">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-wider text-zinc-400 block">${p.category}</span>
+                        <h4 class="text-xs font-semibold text-zinc-900 dark:text-white mt-0.5 line-clamp-1">${p.name}</h4>
+                    </div>
+                    <span class="text-xs font-bold text-blue-600">$${parseFloat(p.price).toFixed(2)}</span>
+                </div>
+            `;
+            return card;
+        }
+
+        // --- 8. SHOPPING CART LOGIC ---
+        function toggleCart() {
+            const d = document.getElementById('cart-drawer');
+            const b = document.getElementById('cart-backdrop');
+            const open = !d.classList.contains('translate-x-full');
+            if (open) {
+                d.classList.add('translate-x-full');
+                b.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                d.classList.remove('translate-x-full');
+                b.classList.remove('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function addToCart(id) {
+            const p = AuraDB.products.find(prod => prod.id === id);
+            if (!p) return;
+
+            const has = cart.find(i => i.id === id);
+            if (has) has.quantity++;
+            else cart.push({ ...p, quantity: 1 });
+
+            localStorage.setItem('Aura_cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(`Added ${p.name}`, "success");
+        }
+
+        function updateQuantity(id, mod) {
+            const i = cart.find(item => item.id === id);
+            if (!i) return;
+            i.quantity += mod;
+            if (i.quantity <= 0) cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('Aura_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const footer = document.getElementById('cart-footer');
+            const subtext = document.getElementById('cart-subtotal');
+
+            const count = cart.reduce((acc, curr) => acc + curr.quantity, 0);
+            badge.innerText = count;
+            badge.className = count > 0 ? "absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] font-bold h-5 w-5 rounded-full flex items-center justify-center scale-100 shadow" : "scale-0";
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-xs text-zinc-400 text-center my-auto">Shopping Bag is empty</p>`;
+                footer.classList.add('hidden');
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 items-center border-b border-zinc-100 dark:border-zinc-850 pb-4">
+                        <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-bold line-clamp-1">${item.name}</h4>
+                            <p class="text-[10px] text-blue-500 font-bold mt-0.5">$${parseFloat(item.price).toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded flex items-center justify-center text-xs font-bold">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded flex items-center justify-center text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+                const sub = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                subtext.innerText = `$${sub.toFixed(2)}`;
+            }
+        }
+
+        function renderCheckoutPage() {
+            const container = document.getElementById('checkout-summary-list');
+            if (!container) return;
+
+            document.getElementById('checkout-main-interface').classList.remove('hidden');
+            document.getElementById('checkout-success-panel').classList.add('hidden');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-xs text-zinc-400 py-4">Shopping Bag is empty.</p>`;
+                updateCheckoutCalculations();
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-4 py-3 justify-between items-center">
+                    <div class="flex gap-2 items-center">
+                        <img src="${item.image}" class="w-8 h-8 rounded-lg object-cover">
+                        <span class="text-xs font-bold line-clamp-1">${item.name}</span>
+                    </div>
+                    <span class="text-xs font-bold">$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            updateCheckoutCalculations();
+        }
+
+        function updateCheckoutCalculations() {
+            const sub = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const disc = appliedPromo ? (sub * 0.2) : 0.00;
+            const ship = (sub > 150 || sub === 0) ? 0.00 : 15.00;
+            const tx = (sub - disc) * 0.08;
+            const tot = (sub - disc) + ship + tx;
+
+            document.getElementById('chk-subtotal').innerText = `$${sub.toFixed(2)}`;
+            document.getElementById('chk-shipping').innerText = ship === 0 ? "FREE" : `$${ship.toFixed(2)}`;
+            document.getElementById('chk-tax').innerText = `$${tx.toFixed(2)}`;
+            document.getElementById('chk-total').innerText = `$${tot.toFixed(2)}`;
+
+            if (appliedPromo) {
+                document.getElementById('chk-promo-row').classList.remove('hidden');
+                document.getElementById('chk-discount').innerText = `-$${disc.toFixed(2)}`;
+            } else {
+                document.getElementById('chk-promo-row').classList.add('hidden');
+            }
+        }
+
+        function validatePromo() {
+            const code = document.getElementById('chk-promo').value.trim().toUpperCase();
+            if (code === 'AURA20') {
+                appliedPromo = true;
+                showToast("Applied Promo Code: 20% Off", "success");
+            } else {
+                appliedPromo = null;
+                showToast("Invalid Promo Code", "warning");
+            }
+            updateCheckoutCalculations();
+        }
+
+        function goToCheckout() { toggleCart(); showView('view-checkout'); }
+
+        function syncCardMirror() {
+            const name = document.getElementById('pay-name').value.toUpperCase();
+            const num = document.getElementById('pay-num').value;
+            const exp = document.getElementById('pay-expiry').value;
+
+            document.getElementById('card-mirror-name').innerText = name || "JANE DOE";
+            document.getElementById('card-mirror-num').innerText = num || "•••• •••• •••• ••••";
+            document.getElementById('card-mirror-expiry').innerText = exp || "MM/YY";
+        }
+
+        function dismissPromo() {
+            document.getElementById('promo-banner').style.transform = 'translateY(-100%)';
+            document.getElementById('navbar').classList.remove('top-10');
+            document.getElementById('navbar').classList.add('top-0');
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-sun').classList.toggle('hidden', !isDark);
+            document.getElementById('theme-moon').classList.toggle('hidden', isDark);
+        }
+
+        function initTheme() {
+            const dark = localStorage.getItem('theme') === 'dark';
+            document.documentElement.classList.toggle('dark', dark);
+            document.getElementById('theme-sun').classList.toggle('hidden', !dark);
+            document.getElementById('theme-moon').classList.toggle('hidden', dark);
+        }
+
+        function initScrollEffects() {
+            const nav = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    nav.classList.add('bg-white/90', 'dark:bg-zinc-950/90', 'backdrop-blur-md', 'shadow', 'top-0', 'py-4');
+                    nav.classList.remove('top-10', 'py-6');
+                } else {
+                    nav.classList.remove('bg-white/90', 'dark:bg-zinc-950/90', 'backdrop-blur-md', 'shadow', 'top-0', 'py-4');
+                    nav.classList.add('top-10', 'py-6');
+                }
+            });
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl shadow-xl text-xs font-bold border bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto border-zinc-200 dark:border-zinc-800 flex items-center gap-2`;
+            const color = type === 'success' ? 'bg-emerald-500' : (type === 'warning' ? 'bg-amber-500' : 'bg-blue-600');
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full ${color}"></span><span>${msg}</span>`;
+            c.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
